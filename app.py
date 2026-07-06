@@ -1,26 +1,15 @@
-import os
-from dotenv import load_dotenv
+import streamlit as st
 from pymongo import MongoClient
-from pymongo.server_api import ServerApi
 
-# Lexo .env
-load_dotenv()
+st.title("Sample MongoDB 😎")
 
-# Merr URI nga .env
-uri = os.getenv("MONGODB_URI")
+uri = st.secrets["MONGO_URI_ST"]
 
-# Kontrollo nëse u lexua
-if uri is None:
-    print("❌ Gabim: MONGODB_URI nuk u gjet në .env")
-    exit()
+client = MongoClient(uri)
 
-# Krijo lidhjen me MongoDB
-client = MongoClient(uri, server_api=ServerApi("1"))
-
-# Testo lidhjen
 try:
     client.admin.command("ping")
-    print("✅ Pinged your deployment. You successfully connected to MongoDB!")
+    st.success("DB connection done!")
 except Exception as e:
-    print("❌ Gabim gjatë lidhjes:")
-    print(e)
+    st.error("Gabim gjatë lidhjes me MongoDB")
+    st.write(e)
