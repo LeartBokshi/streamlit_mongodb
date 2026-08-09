@@ -176,3 +176,8 @@ poetry.toml
 pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/pythonpython -m pip install "pymongo[srv]==3.12"
+# Streamlit secrets
+.streamlit/secrets.toml
+streamlit
+pymongo
+dnspython
